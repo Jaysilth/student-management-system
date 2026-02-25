@@ -1,5 +1,6 @@
 package com.example.studentApiJay.service;
 
+import com.example.studentApiJay.exception.StudentNotFoundException;
 import com.example.studentApiJay.model.Student;
 import com.example.studentApiJay.repo.StudentRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,7 @@ public class StudentService {
     // finding a student by their id
     public Student getStudentById(Long id){
         return repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+                .orElseThrow(() -> new StudentNotFoundException( "Student not found"));
     }
 
     // removing a student from the db
